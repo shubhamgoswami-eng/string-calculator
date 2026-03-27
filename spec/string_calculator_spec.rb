@@ -23,5 +23,11 @@ RSpec.describe StringCalculator do
         expect(calc.add('1,5')).to eq(6)
       end
     end
+
+    context 'when given multiple numbers' do
+      it 'sums any amount of numbers' do
+        expect(calc.add('1,2,3,4,5')).to eq(15)
+      end
+    end
   end
 end
