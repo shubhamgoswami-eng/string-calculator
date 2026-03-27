@@ -29,5 +29,11 @@ RSpec.describe StringCalculator do
         expect(calc.add('1,2,3,4,5')).to eq(15)
       end
     end
+
+    context 'when given newlines as separators' do
+      it 'treats newline the same as comma' do
+        expect(calc.add("1\n2,3")).to eq(6)
+      end
+    end
   end
 end
