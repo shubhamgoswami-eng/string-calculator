@@ -41,5 +41,17 @@ RSpec.describe StringCalculator do
         expect(calc.add("//;\n1;2")).to eq(3)
       end
     end
+
+    context 'when given negative numbers' do
+      it 'raises an error naming the negative' do
+        expect { calc.add('-1') }
+          .to raise_error(ArgumentError, 'negative numbers not allowed -1')
+      end
+
+      it 'lists all negatives in the error message' do
+        expect { calc.add('2,-4,3,-5') }
+          .to raise_error(ArgumentError, 'negative numbers not allowed -4,-5')
+      end
+    end
   end
 end
