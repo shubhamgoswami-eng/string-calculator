@@ -11,5 +11,11 @@ RSpec.describe StringCalculator do
         expect(calc.add('')).to eq(0)
       end
     end
+
+    context 'when given a single number' do
+      it 'returns the number itself' do
+        expect(calc.add('1')).to eq(1)
+      end
+    end
   end
 end
